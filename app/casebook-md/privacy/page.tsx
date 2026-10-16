@@ -1,7 +1,7 @@
 // app/casebook-md/privacy/page.tsx
 import type { Metadata } from "next";
 
-const EFFECTIVE_DATE = "September 30, 2026";
+const EFFECTIVE_DATE = "October 15, 2026";
 const CONTACT = "helpdesk@stadialink.com";
 
 export const metadata: Metadata = {
@@ -50,25 +50,72 @@ export default function CaseBookPrivacyPage() {
 
         <Section title="Information we collect">
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong className="text-foreground">Your Google account email address and account ID.</strong> You sign in with Google, and we use these to confirm you are an invited tester.</li>
+            <li><strong className="text-foreground">Your Google account email address and account ID,</strong> and the name on your Google account when it provides one. You sign in with Google, and we use these to confirm you are an invited tester. Your name, or your email address when there is no name, is shown to colleagues as the author of notes you share with them (see &ldquo;Sharing with colleagues&rdquo; below).</li>
             <li><strong className="text-foreground">Voice recordings and document photos.</strong> These are sent only when you are signed in and the app transcribes a recording or reads a photo.</li>
             <li><strong className="text-foreground">Note text:</strong> the transcript or reading of each recording or photo, your corrections, and the text you confirm.</li>
             <li><strong className="text-foreground">Timing information:</strong> when a recording or photo was captured, and your device&rsquo;s time zone.</li>
+            <li><strong className="text-foreground">Your labels and filing:</strong> the patient, study and idea labels you create, exactly as you typed them, and which labels each note is filed under. We keep them so that the Ask feature can find your notes by patient, study or idea, and so that colleagues you share with see the same labels.</li>
+            <li><strong className="text-foreground">A search index of your confirmed note text,</strong> used only to find the notes that can answer a question you ask.</li>
           </ul>
-          <p>We do not collect your location, contacts, device identifiers, advertising data or usage analytics. The app contains no ads.</p>
+          <p>
+            We do not collect your location, contacts, advertising data or usage analytics. The only device identifier we
+            collect is the Firebase push token that lets us deliver team chat alerts (see &ldquo;Team chat and alerts&rdquo; below).
+            We store it only for that purpose. At sign-out it is deleted from the phone and from our server; our server also
+            removes it when Google reports it is no longer registered. The app contains no ads.
+          </p>
+        </Section>
+
+        <Section title="Asking the AI about your notes">
+          <p>
+            When you ask a question in the app, the question and the text of the confirmed notes it may concern are sent to
+            the AI provider. Before they are sent, the patient, study and idea labels in them are replaced by stand-ins such as
+            &ldquo;Patient 1&rdquo; or &ldquo;Study 1&rdquo;, and the author of each note is not named. Our server keeps a record that a
+            question was asked, when, and what it cost, but not the question, the answer or the note text. If you report an
+            answer as wrong or unsafe, the question and the answer are stored with your report so we can look into it.
+          </p>
+        </Section>
+
+        <Section title="Sharing with colleagues">
+          <p>
+            You can share a patient, study or idea with colleagues who are also invited testers, forming a team. Members of a
+            team can read every note you file under the shared label, as the text you confirmed, together with the patient,
+            study and idea labels on those notes exactly as you typed them, your name or email address as the author, and when
+            the note was recorded. A team&rsquo;s Ask feature can read every member&rsquo;s shared notes. Invitations are sent to a
+            colleague&rsquo;s email address; nothing is visible to them until they accept. Notes you have shared stay with the team
+            after you leave or are removed, until you delete the note or the team&rsquo;s owner ends the team. We record team
+            actions (created, invited, joined, left and so on) as codes, without names, labels or note text.
+          </p>
+        </Section>
+
+        <Section title="Team chat and alerts">
+          <p>
+            If you share a patient, study or idea with colleagues, you and they can chat about it. Chat messages are stored on
+            our server and are readable by members of that team until their author deletes them or the team ends. The
+            team&rsquo;s Ask feature can read the chat to answer questions, and shows it as chat, not as a confirmed record. When a
+            doctor asks the AI a question inside a shared team, the team&rsquo;s recent chat text is sent to the AI provider with
+            the same treatment as notes: patient codes are replaced by stand-ins such as &ldquo;Patient 1&rdquo;, and authors are
+            named only as &ldquo;Doctor 1&rdquo;, &ldquo;Doctor 2&rdquo; and so on.
+          </p>
+          <p>
+            When a message arrives, your phone can show a &ldquo;New team message&rdquo; alert. Alerts are delivered through
+            Google&rsquo;s Firebase Cloud Messaging and contain only an internal team identifier, never message text or names; your
+            phone creates the alert wording itself. To deliver alerts, we store a Firebase device token for your phone. You can
+            turn alerts off for each team in that team&rsquo;s Settings (&ldquo;Alert me about new messages&rdquo;).
+          </p>
         </Section>
 
         <Section title="Information that stays on your phone">
           <p>
-            The patient and study codes you create, how your notes are filed, your search queries, and the copies of your
-            notes and recordings kept in the app are never sent to us. Uninstalling the app removes them.
+            Searches you run on your phone, the copies of your notes and recordings stored in the app, and notes you record
+            before signing in are never sent to us. Uninstalling the app removes them.
           </p>
         </Section>
 
         <Section title="How we use information">
           <p>
-            We use your information only to run the app: to sign you in, and to transcribe, read and store your notes so you
-            can review and confirm them. We do not sell your information or use it for advertising.
+            We use your information only to run the app: to sign you in; to transcribe, read and store your notes so you can
+            review and confirm them; to answer the questions you ask about your notes; and to show your shared notes and
+            messages to the colleagues you share with. We do not sell your information or use it for advertising.
           </p>
         </Section>
 
@@ -76,11 +123,13 @@ export default function CaseBookPrivacyPage() {
           <p>We use these providers, which process data on our behalf, to run the app:</p>
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-foreground">Google</strong>: sign-in.</li>
-            <li><strong className="text-foreground">Cloudflare</strong>: hosting the CaseBook MD server and storing recordings, photos and note records.</li>
+            <li><strong className="text-foreground">Google Firebase Cloud Messaging</strong>: delivering team chat alerts. It receives your phone&rsquo;s device token and an internal team identifier, and the alert it delivers carries no message text or names.</li>
+            <li><strong className="text-foreground">Cloudflare</strong>: hosting the CaseBook MD server and storing recordings, photos, note records, labels and team data.</li>
             <li>
-              <strong className="text-foreground">OpenAI</strong>, through its API: transcribing recordings, reading document photos, and helping with corrections you request.
-              According to OpenAI&rsquo;s API data-usage documentation, data sent through the API is not used to train OpenAI&rsquo;s models by default.
-              OpenAI may keep API data for up to 30 days to monitor for abuse, unless longer retention is required by law.
+              <strong className="text-foreground">Microsoft</strong>, through its Azure OpenAI Service: transcribing recordings, reading document photos, helping with corrections you request, and answering the questions you ask.
+              According to Microsoft&rsquo;s documentation, prompts and outputs are not made available to OpenAI and are not used to train AI models.
+              To detect misuse, Microsoft&rsquo;s abuse monitoring may store a sample of flagged prompts and outputs in the United States for review by authorized Microsoft staff.
+              Transcription uses a global deployment, so recordings may be processed in any region where Microsoft runs that model; data Microsoft stores stays in the United States.
             </li>
           </ul>
         </Section>
@@ -95,8 +144,11 @@ export default function CaseBookPrivacyPage() {
         <Section title="How long we keep information">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-foreground">Recordings and photos:</strong> deleted automatically 7 days after you confirm the note.</li>
-            <li><strong className="text-foreground">Note records and unconfirmed drafts:</strong> deleted automatically 30 days after their last activity.</li>
-            <li><strong className="text-foreground">Your email address:</strong> kept while you are an invited tester.</li>
+            <li><strong className="text-foreground">Confirmed notes:</strong> kept until you delete them in the app.</li>
+            <li><strong className="text-foreground">Unconfirmed drafts, with their recordings or photos:</strong> deleted automatically 30 days after capture.</li>
+            <li><strong className="text-foreground">Your labels and filing:</strong> kept until you change or remove them in the app.</li>
+            <li><strong className="text-foreground">Shared notes and team chat messages:</strong> readable by the team until the note or message is deleted or the team ends.</li>
+            <li><strong className="text-foreground">Your email address and name:</strong> kept while you are an invited tester.</li>
           </ul>
         </Section>
 
