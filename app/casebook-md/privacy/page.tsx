@@ -1,7 +1,7 @@
 // app/casebook-md/privacy/page.tsx
 import type { Metadata } from "next";
 
-const EFFECTIVE_DATE = "October 15, 2026";
+const EFFECTIVE_DATE = "October 16, 2026";
 const CONTACT = "helpdesk@stadialink.com";
 
 export const metadata: Metadata = {
@@ -45,6 +45,10 @@ export default function CaseBookPrivacyPage() {
             an AI service transcribes them, and you review and confirm the text. The app is in an early trial with invited
             testers. <strong className="text-foreground">During this trial, use invented patients and values only. Do not enter real patient
             information.</strong> CaseBook MD does not diagnose, predict outcomes or recommend treatment.
+          </p>
+          <p>
+            During the trial the server also holds de-identified research records from a tester&rsquo;s institution, loaded
+            by the developer with that tester; they name no person.
           </p>
         </Section>
 
@@ -107,7 +111,9 @@ export default function CaseBookPrivacyPage() {
         <Section title="Information that stays on your phone">
           <p>
             Searches you run on your phone, the copies of your notes and recordings stored in the app, and notes you record
-            before signing in are never sent to us. Uninstalling the app removes them.
+            before signing in are never sent to us. The one exception is a search in a shared study: it is sent to our
+            server to search the notes your colleagues shared with you, and it is not kept. Uninstalling the app removes
+            what is stored on your phone.
           </p>
         </Section>
 
