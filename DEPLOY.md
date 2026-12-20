@@ -35,6 +35,7 @@ If the contact form should deliver email, set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
 
 | Date       | Commit    | Summary                                                                                                                                  | Per-deploy URL                          |
 | ---------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 2026-12-20 | `6777bca` | Contact form fixed: it now sends the Web3Forms access key (every message was refused before). Tested on the live site. | `https://beaeefae.stadialink.pages.dev` |
 | 2026-12-20 | `c4f691c` | Added the IDCrowd app privacy policy page (`/idcrowd/privacy`), the address both app stores ask for; no footer link. | `https://0529c152.stadialink.pages.dev` |
 | 2026-10-16 | `07ca619` | CaseBook MD privacy policy effective 2026-10-16 (app 0.17.0): the server also holds de-identified research records loaded with a tester, and a search in a shared study is sent to the server and not kept. Built with the contact-form key present. | `https://62de08cd.stadialink.pages.dev` |
 | 2026-10-15 | `95655a7` | CaseBook MD privacy policy updated, effective 2026-10-15: labels and filing on the server, Ask, sharing with colleagues, team chat and Firebase alerts, retention since 0.12.0, and Microsoft Azure OpenAI as the AI provider. Built with the contact-form key present. | `https://6920f646.stadialink.pages.dev` |
