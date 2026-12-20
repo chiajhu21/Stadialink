@@ -119,6 +119,7 @@ export default function Contact() {
           >
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Web3Forms metadata + honeypot */}
+              <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
               <input type="hidden" name="subject" value="New project inquiry from stadialink.com" />
               <input type="hidden" name="from_name" value="Stadia Consulting Website" />
               <input
