@@ -41,7 +41,7 @@ export default function IDCrowdPrivacyPage() {
       <div className="max-w-3xl mx-auto px-6 lg:px-8 pb-32 space-y-10">
         <Section title="What the IDCrowd app is">
           <p>
-            The IDCrowd app lets managers of IDCrowd centers and CDC program managers see case counts, case lists and
+            The IDCrowd app lets managers of IDCrowd centers and program managers see case counts, case lists and
             reports from IDCrowd on their phone. It is read-only: it does not add or change cases. You need an existing
             IDCrowd account; you cannot create one in the app.
           </p>
