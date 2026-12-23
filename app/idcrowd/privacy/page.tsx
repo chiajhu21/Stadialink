@@ -1,7 +1,7 @@
 // app/idcrowd/privacy/page.tsx
 import type { Metadata } from "next";
 
-const EFFECTIVE_DATE = "December 20, 2026";
+const EFFECTIVE_DATE = "December 23, 2026";
 const CONTACT = "helpdesk@stadialink.com";
 
 export const metadata: Metadata = {
@@ -52,11 +52,12 @@ export default function IDCrowdPrivacyPage() {
 
         <Section title="Information we collect">
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong className="text-foreground">Your email address and password,</strong> when you sign in. The app sends them to the IDCrowd server to check who you are. The app does not save your password.</li>
+            <li><strong className="text-foreground">Your email address, and your password if you use it,</strong> when you sign in. The app sends them to the IDCrowd server to check who you are. The app does not save your password.</li>
+            <li><strong className="text-foreground">Sign-in codes:</strong> when you ask for a code by email, the time, your internet (IP) address, and scrambled (hashed) forms of your email address and the code.</li>
             <li><strong className="text-foreground">Sign-in records:</strong> your IDCrowd user ID, your center, whether the phone is an iPhone or an Android phone, and when you signed in, last used the sign-in and signed out.</li>
-            <li><strong className="text-foreground">Failed sign-ins:</strong> the time, your internet (IP) address and a scrambled (hashed) form of the email address typed. We use these to block password guessing.</li>
+            <li><strong className="text-foreground">Failed sign-ins:</strong> the time, your internet (IP) address and a scrambled (hashed) form of the email address typed. We use these to block guessing of passwords and codes.</li>
             <li><strong className="text-foreground">Reports you open:</strong> your IDCrowd user ID, which report or case list you opened and the dates it covered.</li>
-            <li><strong className="text-foreground">Server logs:</strong> your IDCrowd user ID, center and IP address. They never contain your password.</li>
+            <li><strong className="text-foreground">Server logs:</strong> your IDCrowd user ID, center and IP address. They never contain your password or a sign-in code.</li>
           </ul>
           <p>
             The app does not collect your location, contacts, photos, camera or microphone. It has no ads, no analytics or
@@ -76,6 +77,8 @@ export default function IDCrowdPrivacyPage() {
         <Section title="What is kept on your phone">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-foreground">A sign-in token,</strong> so you stay signed in. It is kept in the phone&rsquo;s secure storage (the iPhone Keychain, or storage protected by the Android Keystore).</li>
+            <li><strong className="text-foreground">Whether the app lock is on.</strong> If you turn it on, your phone checks your face, fingerprint or passcode. The app only learns whether the check passed. It never receives your face, fingerprint or passcode.</li>
+            <li><strong className="text-foreground">How you last chose to view the lists.</strong> This holds no case or report data.</li>
             <li><strong className="text-foreground">Case lists are not saved.</strong> They are held only while their screen is open.</li>
           </ul>
           <p>
@@ -96,6 +99,7 @@ export default function IDCrowdPrivacyPage() {
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-foreground">Cloudflare</strong> carries and protects the connection between the app and the IDCrowd server.</li>
             <li><strong className="text-foreground">Our hosting providers, including Microsoft Azure,</strong> run the IDCrowd server and store its database.</li>
+            <li><strong className="text-foreground">Amazon Web Services</strong> sends the sign-in code emails. It receives your email address and the message with the code.</li>
           </ul>
           <p>
             If you tap &ldquo;Forgot password&rdquo;, the app opens your center&rsquo;s IDCrowd website in your phone&rsquo;s
@@ -105,15 +109,16 @@ export default function IDCrowdPrivacyPage() {
 
         <Section title="Security">
           <p>
-            The app and the server talk only over encrypted (HTTPS) connections. The server stores sign-in tokens only in
-            hashed form, and limits how many times someone can try to sign in. No method of storage or transmission is
-            completely secure.
+            The app and the server talk only over encrypted (HTTPS) connections. The server stores sign-in tokens
+            and sign-in codes only in hashed form, and limits how many times someone can try to sign in or ask for a
+            code. No method of storage or transmission is completely secure.
           </p>
         </Section>
 
         <Section title="How long we keep information">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-foreground">The sign-in token on your phone:</strong> until you sign out. It stops working after 30 days without use, or when your IDCrowd password changes or your access is removed.</li>
+            <li><strong className="text-foreground">Sign-in codes:</strong> a code works once, for 10 minutes. We keep the record of it for 1 day. Older ones are deleted the next time someone asks for a code.</li>
             <li><strong className="text-foreground">Failed sign-ins:</strong> 30 days. Older ones are deleted the next time someone signs in.</li>
             <li><strong className="text-foreground">Sign-in records and the record of reports opened:</strong> these have no automatic deletion date. You can ask us to delete yours.</li>
             <li><strong className="text-foreground">Your IDCrowd account:</strong> managed by your center, under the IDCrowd website&rsquo;s privacy notice.</li>
@@ -122,7 +127,8 @@ export default function IDCrowdPrivacyPage() {
 
         <Section title="Your choices">
           <p>
-            You can sign out at any time from the Me page, which deletes the sign-in token from your phone.{" "}
+            You can sign out at any time from the Me page, which deletes the sign-in token from your phone. You can
+            turn the app lock on or off there too.{" "}
             <strong className="text-foreground">Sign out before you delete the app:</strong> an iPhone can keep the token
             in its Keychain after an app is deleted.
           </p>
