@@ -35,6 +35,7 @@ If the contact form should deliver email, set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
 
 | Date       | Commit    | Summary                                                                                                                                  | Per-deploy URL                          |
 | ---------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 2026-12-25 | `e7c8226` | IDCrowd privacy policy effective 2026-12-25 (app 0.4.0): opening a case, what is recorded about it, files stored at Cloudflare. Published just before it was committed. Built with the contact-form key present. | `https://eefcdecc.stadialink.pages.dev` |
 | 2026-12-23 | `2778cd3` | IDCrowd privacy policy effective 2026-12-23 (app 0.3.0): emailed sign-in codes, Amazon Web Services as the sender, the app lock. Published just before it was committed. Built with the contact-form key present. | `https://7ca64a44.stadialink.pages.dev` |
 | 2026-12-20 | `d4d50b5` | IDCrowd privacy policy: "program managers" without naming the CDC. | `https://8ddb0548.stadialink.pages.dev` |
 | 2026-12-20 | `6777bca` | Contact form fixed: it now sends the Web3Forms access key (every message was refused before). Tested on the live site. | `https://beaeefae.stadialink.pages.dev` |
