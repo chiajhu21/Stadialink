@@ -1,7 +1,7 @@
 // app/idcrowd/privacy/page.tsx
 import type { Metadata } from "next";
 
-const EFFECTIVE_DATE = "December 25, 2026";
+const EFFECTIVE_DATE = "December 26, 2026";
 const CONTACT = "helpdesk@stadialink.com";
 
 export const metadata: Metadata = {
@@ -42,7 +42,8 @@ export default function IDCrowdPrivacyPage() {
         <Section title="What the IDCrowd app is">
           <p>
             The IDCrowd app lets managers of IDCrowd centers and program managers see case counts, case lists, the
-            cases of their own center, and reports from IDCrowd on their phone. It is read-only: it does not add or change cases. You need an existing
+            cases of their own center, and reports from IDCrowd on their phone. A manager can invite consultants to a case of
+            their own center. The app does not change anything else in a case. You need an existing
             IDCrowd account; you cannot create one in the app.
           </p>
           <p>
@@ -57,7 +58,8 @@ export default function IDCrowdPrivacyPage() {
             <li><strong className="text-foreground">Sign-in records:</strong> your IDCrowd user ID, your center, whether the phone is an iPhone or an Android phone, and when you signed in, last used the sign-in and signed out.</li>
             <li><strong className="text-foreground">Failed sign-ins:</strong> the time, your internet (IP) address and a scrambled (hashed) form of the email address typed. We use these to block guessing of passwords and codes.</li>
             <li><strong className="text-foreground">Reports and cases you open:</strong> your IDCrowd user ID, which report or case list you opened and the dates it covered; and for a case, its number, which part or file of it you asked to open, and when.</li>
-            <li><strong className="text-foreground">Server logs:</strong> your IDCrowd user ID, center and IP address, and which page, report, case or file the app asked for. They never contain your password or a sign-in code.</li>
+            <li><strong className="text-foreground">Invitations you send:</strong> your IDCrowd user ID, the case, whom you invited, the note you typed, when, and whether each email was sent.</li>
+            <li><strong className="text-foreground">Server logs:</strong> your IDCrowd user ID, center and IP address, and which page, report, case or file the app asked for. They never contain your password, a sign-in code or a note you typed.</li>
           </ul>
           <p>
             The app does not collect your location, contacts, photos, camera or microphone. It has no ads, no analytics or
@@ -72,7 +74,8 @@ export default function IDCrowdPrivacyPage() {
             who asked, and details such as the state, city or type of institution. A manager can open a case of their
             own center. It shows the question and narrative, the case profile, treatment and test results, the
             discussion, files and memos, and the names of the people involved, with the requester&rsquo;s email address
-            and phone number. IDCrowd&rsquo;s rules do not allow users to enter information that
+            and phone number. When a manager invites, the app shows the names, occupations and institutions of the
+            center&rsquo;s consultants, and which of them are already on the case. IDCrowd&rsquo;s rules do not allow users to enter information that
             identifies a patient.
           </p>
         </Section>
@@ -93,8 +96,8 @@ export default function IDCrowdPrivacyPage() {
 
         <Section title="How we use information">
           <p>
-            We use this information only to sign you in, show you the data your account is allowed to see, keep the service
-            secure, and keep a record of which reports and cases are opened. We do not use it for advertising.
+            We use this information only to sign you in, show you the data your account is allowed to see, send the invitations
+            you ask for, keep the service secure, and keep a record of which reports and cases are opened. We do not use it for advertising.
           </p>
         </Section>
 
@@ -103,8 +106,14 @@ export default function IDCrowdPrivacyPage() {
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-foreground">Cloudflare</strong> carries and protects the connection between the app and the IDCrowd server. It also stores the files attached to cases.</li>
             <li><strong className="text-foreground">Our hosting providers, including Microsoft Azure,</strong> run the IDCrowd server and store its database.</li>
-            <li><strong className="text-foreground">Amazon Web Services</strong> sends the sign-in code emails. It receives your email address and the message with the code.</li>
+            <li><strong className="text-foreground">Amazon Web Services</strong> sends the sign-in code emails and the invitations. It receives the email address each message goes to, and the message.</li>
           </ul>
+          <p>
+            <strong className="text-foreground">The consultants you invite</strong>{" "}
+            get an email with your note and the case: its number, question,
+            narrative and profile, and the requester&rsquo;s name, occupation, email address and phone number. They can then
+            open the case on the IDCrowd website.
+          </p>
           <p>
             If you tap &ldquo;Forgot password&rdquo;, the app opens your center&rsquo;s IDCrowd website in your phone&rsquo;s
             browser, and that website&rsquo;s privacy notice applies there.
@@ -125,6 +134,7 @@ export default function IDCrowdPrivacyPage() {
             <li><strong className="text-foreground">Sign-in codes:</strong> a code works once, for 10 minutes. We keep the record of it for 1 day. Older ones are deleted the next time someone asks for a code.</li>
             <li><strong className="text-foreground">Failed sign-ins:</strong> 30 days. Older ones are deleted the next time someone signs in.</li>
             <li><strong className="text-foreground">Sign-in records and the record of reports and cases opened:</strong> these have no automatic deletion date. You can ask us to delete yours.</li>
+            <li><strong className="text-foreground">Invitations:</strong> who was invited, and your note, are part of the case and stay with it on the IDCrowd website. The record that an invitation came from the app, and whether its email was sent, has no automatic deletion date.</li>
             <li><strong className="text-foreground">Your IDCrowd account:</strong> managed by your center, under the IDCrowd website&rsquo;s privacy notice.</li>
           </ul>
         </Section>
@@ -137,8 +147,8 @@ export default function IDCrowdPrivacyPage() {
             in its Keychain after an app is deleted.
           </p>
           <p>
-            To ask for a copy of your information, to have it deleted, or to close your IDCrowd account, write to {mail} or
-            ask your center&rsquo;s IDCrowd administrator.
+            To ask for a copy of your information, to have it deleted, or to close your IDCrowd account, write to {mail}{" "}
+            or ask your center&rsquo;s IDCrowd administrator.
           </p>
         </Section>
 
